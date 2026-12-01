@@ -109,10 +109,9 @@ jobs:
       # is that the lockfile is stale, so mise-action's default
       # `mise install --locked` would fail before we get a chance to fix it.
       # This step only puts the mise CLI on PATH.
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
-          minimum_release_age: 0s
-          auto_update: true
+          min_version: 2026.12.0
           install: false
           cache: false
       - name: Regenerate mise lockfiles
