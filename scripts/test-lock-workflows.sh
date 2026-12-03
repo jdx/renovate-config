@@ -59,6 +59,7 @@ EOF
 
 extract mise-lock.yml "Regenerate mise lockfiles" > "$work/mise-lock.sh"
 extract aube-lock.yml "Install mise tools" > "$work/aube-install.sh"
+extract aube-lock.yml "Regenerate aube lockfiles" > "$work/aube-regenerate.sh"
 extract aube-lock.yml "Discard runner-local mise.lock changes" > "$work/aube-cleanup.sh"
 
 failures=0
@@ -161,6 +162,32 @@ run aube-install.sh
 check "no tracked mise.lock does a plain install" rc_is 0
 check "  never locks" eq "$(lock_calls)" 0
 check "  installs without --locked" eq "$(cat "$STATE/installs")" "install"
+
+echo "aube-lock.yml (choosing which lockfiles to regenerate)"
+# A fake mise that records the directory each regeneration runs in.
+mkdir "$work/regen-bin"
+cat > "$work/regen-bin/mise" <<'EOF'
+#!/usr/bin/env bash
+pwd -P >> "$STATE/regenerated"
+EOF
+chmod +x "$work/regen-bin/mise"
+export STATE="$work/state"
+rm -rf "$STATE" "$work/repo"
+mkdir "$STATE" "$work/repo"
+(
+  cd "$work/repo"
+  git init -q
+  for dir in . docs .mise/locks/prettier/1 bench/.mise/locks/eslint/1; do
+    mkdir -p "$dir"
+    echo lock > "$dir/aube-lock.yaml"
+  done
+  git add .
+)
+rc=0
+out="$(cd "$work/repo" && PATH="$work/regen-bin:$PATH" GITHUB_OUTPUT="$work/gh_output" bash -e "$work/aube-regenerate.sh" 2>&1)" || rc=$?
+regenerated() { sed "s|^$(cd "$work/repo" && pwd -P)|.|" "$STATE/regenerated" | sort | tr '\n' ','; }
+check "regenerates lockfiles" rc_is 0
+check "  skips mise sidecars at the root and nested" eq "$(regenerated)" ".,./docs,"
 
 echo "aube-lock.yml (discarding the runner-local refresh)"
 # What "Install mise tools" leaves behind for a v2 lockfile: a modified
