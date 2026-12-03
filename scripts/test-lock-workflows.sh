@@ -168,7 +168,7 @@ echo "aube-lock.yml (choosing which lockfiles to regenerate)"
 mkdir "$work/regen-bin"
 cat > "$work/regen-bin/mise" <<'EOF'
 #!/usr/bin/env bash
-pwd >> "$STATE/regenerated"
+pwd -P >> "$STATE/regenerated"
 EOF
 chmod +x "$work/regen-bin/mise"
 export STATE="$work/state"
