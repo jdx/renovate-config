@@ -1,7 +1,14 @@
 # Changelog
 
 ---
-## [1.2.3](https://github.com/jdx/renovate-config/compare/v1.2.2..v1.2.3) - 2026-12-03
+## [1.2.4](https://github.com/jdx/renovate-config/compare/v1.2.3..v1.2.4) - 2026-12-14
+
+### 🐛 Bug Fixes
+
+- **(mise-lock)** install uv when a pipx dependency graph needs it (#78) by [@jdx](https://github.com/jdx) in [#78](https://github.com/jdx/renovate-config/pull/78)
+
+---
+## [1.2.3](https://github.com/jdx/renovate-config/compare/v1.2.2..v1.2.3) - 2026-12-04
 
 ### 🐛 Bug Fixes
 
