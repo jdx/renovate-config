@@ -22,12 +22,22 @@ EOF
 # Behaviour is driven by env vars so each test reads as a scenario:
 #   LOCK_INEFFECTIVE_CALLS  first N `mise lock` calls exit 0 without refreshing
 #   DRYRUN_OTHER_FAILURE    dry-run fails with an unrelated error instead
+#   LOCK_NEEDS_UV           `mise lock` fails until `mise install uv` has run
+#   LOCK_OTHER_FAILURE      `mise lock` fails with an unrelated error
 cat > "$work/bin/mise" <<'EOF'
 #!/usr/bin/env bash
 case "$1" in
   lock)
     n=$(($(cat "$STATE/lock_calls" 2>/dev/null || echo 0) + 1))
     echo "$n" > "$STATE/lock_calls"
+    if [ -n "${LOCK_NEEDS_UV:-}" ] && [ ! -e "$STATE/uv_installed" ]; then
+      echo "mise ERROR pipx:black dependency graph needs uv >= 0.12.10, which is in the config but not installed"
+      exit 1
+    fi
+    if [ -n "${LOCK_OTHER_FAILURE:-}" ]; then
+      echo "mise ERROR some unrelated lock problem"
+      exit 1
+    fi
     if [ "$n" -gt "${LOCK_INEFFECTIVE_CALLS:-0}" ]; then touch "$STATE/fresh"; fi
     ;;
   install)
@@ -42,6 +52,7 @@ case "$1" in
       fi
     else
       echo "$*" >> "$STATE/installs"
+      if [ "$*" = "install uv" ]; then touch "$STATE/uv_installed"; fi
     fi
     ;;
 esac
@@ -127,6 +138,21 @@ run mise-lock.sh mise.lock
 check "unrelated dry-run failure warns and keeps the lockfile" rc_is 0
 check "  locks once" eq "$(lock_calls)" 1
 check "  emits a warning" out_has "::warning::"
+
+export DRYRUN_OTHER_FAILURE=
+export LOCK_NEEDS_UV=1
+run mise-lock.sh mise.lock
+check "lock that needs uv installs it and then passes" rc_is 0
+check "  installs only uv" eq "$(cat "$STATE/installs")" "install uv"
+check "  locks twice" eq "$(lock_calls)" 2
+unset LOCK_NEEDS_UV
+
+export LOCK_OTHER_FAILURE=1
+run mise-lock.sh mise.lock
+check "unrelated lock failure still fails" rc_is 1
+check "  locks once" eq "$(lock_calls)" 1
+check "  installs nothing" eq "$(count installs)" 0
+unset LOCK_OTHER_FAILURE
 
 run mise-lock.sh
 check "no tracked lockfile is a no-op" rc_is 0
