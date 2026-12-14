@@ -144,6 +144,7 @@ jobs:
         run: |
           set -euo pipefail
           found=false
+          log="$(mktemp)"
           while IFS= read -r -d '' lock; do
             dir="$(dirname "$lock")"
             base="$(basename "$lock")"
@@ -186,10 +187,18 @@ jobs:
               while true; do
                 # errexit is off inside a subshell that is the left side of
                 # `||`, so a failed `mise lock` must exit explicitly.
+                lock_args=()
                 if [ "$is_local" = true ]; then
-                  mise lock --local || exit 1
-                else
-                  mise lock || exit 1
+                  lock_args=(--local)
+                fi
+                # Resolving a new pipx dependency graph needs the configured uv
+                # installed, and nothing is installed here. Without this, a
+                # pipx bump fails and leaves the lockfile behind (jdx/hk#2059).
+                if ! mise lock ${lock_args[@]+"${lock_args[@]}"} 2>&1 | tee "$log"; then
+                  grep -q 'needs uv .*, which is in the config but not installed' "$log" || exit 1
+                  echo "installing uv to resolve pipx dependency graphs"
+                  mise install uv || exit 1
+                  mise lock ${lock_args[@]+"${lock_args[@]}"} || exit 1
                 fi
                 if check="$(mise install --dry-run 2>&1)"; then
                   break
