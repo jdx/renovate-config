@@ -1,9 +1,9 @@
 tasks.release-plz = "./scripts/release-plz.sh"
 
 [tools]
-hk = 'latest'
+hk = { version = 'latest', minimum_release_age = '0s' }
 pkl = 'latest'
-arbitre = "latest"
+arbitre = { version = 'latest', minimum_release_age = '0s' }
 git-cliff = 'latest'
 gh = 'latest'
 communique = { version = 'latest', minimum_release_age = '0s' }
