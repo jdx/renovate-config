@@ -395,6 +395,13 @@
       "pinDigests": false
     },
     {
+      "automerge": false,
+      "description": "Major updates wait for review, jdx-owned packages included",
+      "matchUpdateTypes": [
+        "major"
+      ]
+    },
+    {
       "description": "Group lockfile maintenance updates",
       "groupName": "lockfile maintenance",
       "matchUpdateTypes": [
