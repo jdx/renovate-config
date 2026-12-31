@@ -1,7 +1,19 @@
 # Changelog
 
 ---
-## [1.2.4](https://github.com/jdx/renovate-config/compare/v1.2.3..v1.2.4) - 2026-12-14
+## [1.2.5](https://github.com/jdx/renovate-config/compare/v1.2.4..v1.2.5) - 2026-12-31
+
+### ⚙️ Miscellaneous Tasks
+
+- **(release)** sign in to Claude without a stored API key (#92) by [@jdx](https://github.com/jdx) in [#92](https://github.com/jdx/renovate-config/pull/92)
+- replace jactionlint with arbitre (#82) by [@jdx](https://github.com/jdx) in [#82](https://github.com/jdx/renovate-config/pull/82)
+- use the hk arbitre builtin (#84) by [@jdx](https://github.com/jdx) in [#84](https://github.com/jdx/renovate-config/pull/84)
+- set minimum_release_age = "0s" for hk, arbitre (#85) by [@jdx](https://github.com/jdx) in [#85](https://github.com/jdx/renovate-config/pull/85)
+- restore the release label when updating a release PR (#86) by [@jdx](https://github.com/jdx) in [#86](https://github.com/jdx/renovate-config/pull/86)
+- hold major updates for review (#91) by [@jdx](https://github.com/jdx) in [#91](https://github.com/jdx/renovate-config/pull/91)
+
+---
+## [1.2.4](https://github.com/jdx/renovate-config/compare/v1.2.3..v1.2.4) - 2026-12-15
 
 ### 🐛 Bug Fixes
 
