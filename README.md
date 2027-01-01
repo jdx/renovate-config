@@ -23,10 +23,13 @@ comment to bump the pin, and a branch name there goes stale as soon as `main`
 moves past the pinned commit. Renovate bumps pinned tags like any other
 action, and this preset releases them without the usual delay.
 
-Releases follow mise-action's flow. On every push to `main`,
-`scripts/release-plz.sh` asks git-cliff for the next version (`feat` bumps
-the minor, `fix` the patch) and opens or updates a `chore: release vX.Y.Z`
-pull request that updates `CHANGELOG.md`. Merging that pull request tags
-`vX.Y.Z`, moves `v1`, and creates the GitHub release.
-`auto-merge-release.yml` merges the pull request each day once the previous
-release is a week old.
+Releases run with
+[communique](https://communique.jdx.dev/guide/release-branches).
+`start-release.yml` runs every day. If the previous release is two days old and a
+`feat` or `fix` is pending, it cuts `release/<version>` from the newest commit on
+`main` that passed its checks, with the version from the commit titles (`feat` bumps
+the minor, `fix` the patch) and a new section in `CHANGELOG.md`. By hand, a release
+starts whenever there is something to release. `release.yml` tests exactly that
+commit, and waits until the maintainer has confirmed it. Then it tags `vX.Y.Z`,
+creates the GitHub release, moves `v1`, and merges the branch back with a merge
+commit. Never squash or merge a release pull request by hand.
