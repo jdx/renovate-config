@@ -1,0 +1,27 @@
+context = """
+renovate-config holds the shared Renovate preset of jdx's repositories, which is read from `main`, and
+reusable GitHub Actions workflows that regenerate lockfiles on Renovate branches. Only the workflows
+are used by version: callers pin the commit of a release.
+"""
+
+system_extra = """
+Write for maintainers of repositories that call the workflows. Describe what changed and why, and call
+out breaking changes and anything that requires an edit of the calling workflow plainly. Preset changes
+already apply from `main`, before a release, so say that where it matters.
+"""
+
+[defaults]
+emoji = false
+
+[release]
+# From the last tag and the titles of the commits since then.
+version = "tag"
+# Follows the newest release, once that is public.
+moving_tags = ["v{major}"]
+title = "chore: release v{version}"
+labels = ["release"]
+checks = ["hk"]
+# The daily run of start-release.yml starts a release only then. Half a day is
+# subtracted, so that a release from just after that run's time isn't late.
+every = "2d"
+types = ["feat", "fix"]
