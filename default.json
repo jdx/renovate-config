@@ -389,6 +389,17 @@
       "minimumReleaseAge": null
     },
     {
+      "description": "Callers of the shared workflows follow v1, which moves with each release; a digest would stop that",
+      "matchCurrentValue": "v1",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "jdx/workflows"
+      ],
+      "pinDigests": false
+    },
+    {
       "matchPackageNames": [
         "taiki-e/install-action"
       ],
