@@ -1,4 +1,12 @@
+min_version = "2026.12.23"
+
 [tools]
 hk = { version = 'latest', minimum_release_age = '0s' }
 pkl = 'latest'
 arbitre = { version = 'latest', minimum_release_age = '0s' }
+
+[upgrade_prs]
+extends = "git::https://github.com/jdx/workflows.git//upgrade-prs.toml"
+schedule = "friday"
+# Without required checks, automatic merging could skip CI.
+automerge = false
