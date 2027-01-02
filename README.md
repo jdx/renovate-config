@@ -1,6 +1,7 @@
 # renovate-config
 
-Shared Renovate preset for jdx repositories, plus reusable workflows that
+This repository now uses `mise upgrade --pr` and the [shared update rules](https://github.com/jdx/workflows#shared-update-rules).
+The existing preset remains available during migration, along with the reusable workflows that
 regenerate lockfiles on Renovate branches:
 
 - `.github/workflows/aube-lock.yml` regenerates `aube-lock.yaml`
